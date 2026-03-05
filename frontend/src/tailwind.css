@@ -1,0 +1,8 @@
+/* src/tailwind.css
+   Full Tailwind directives — preflight is disabled in tailwind.config.js
+   (corePlugins.preflight: false) so Ant Design base styles are preserved.
+   Import order in App.jsx: antd reset → this file.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

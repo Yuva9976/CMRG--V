@@ -1,0 +1,346 @@
+/* ───────────────────────────────────────────────────────────────
+   CMRG – Global Styles
+   Ant Design v5 tokens + custom overrides
+─────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --cmrg-primary: #1a56db;
+  --cmrg-accent: #7c3aed;
+  --cmrg-surface: #f8fafc;
+  --cmrg-card: #ffffff;
+  --cmrg-border: #e2e8f0;
+  --cmrg-text: #1e293b;
+  --cmrg-muted: #64748b;
+  --cmrg-danger: #ef4444;
+  --cmrg-success: #22c55e;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+  font-size: 17px;
+  background: var(--cmrg-surface);
+  color: var(--cmrg-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.eb-garamond-custom {
+  font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ── Page shell ── */
+.cmrg-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 50%, #fdf4ff 100%);
+  padding: 32px 16px 64px;
+}
+
+/* ── Header banner ── */
+.cmrg-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.cmrg-header h1 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cmrg-primary), var(--cmrg-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.cmrg-header p {
+  color: var(--cmrg-muted);
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+/* ── Card wrapper ── */
+.cmrg-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--cmrg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ── Steps header ── */
+.cmrg-steps-header {
+  background: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 100%);
+  padding: 28px 40px 24px;
+  border-bottom: 1px solid var(--cmrg-border);
+}
+
+/* ── Form body ── */
+.cmrg-form-body {
+  padding: 36px 40px 28px;
+}
+
+/* ── Section heading ── */
+.cmrg-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cmrg-primary);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0eaff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Budget table ── */
+.budget-table-wrap {
+  border: 1px solid var(--cmrg-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.budget-table-wrap .ant-table-thead>tr>th {
+  background: #f0f7ff !important;
+  font-weight: 600;
+  color: var(--cmrg-primary);
+}
+
+.budget-table-wrap .ant-table-row:hover>td {
+  background: #f8f4ff !important;
+}
+
+/* ── Budget summary bar ── */
+.budget-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #eff6ff, #f5f3ff);
+  border: 1px solid var(--cmrg-border);
+  margin-top: 12px;
+}
+
+.budget-summary .total-label {
+  font-weight: 600;
+  color: var(--cmrg-muted);
+  font-size: 0.9rem;
+}
+
+.budget-summary .total-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.budget-summary .total-value.under {
+  color: var(--cmrg-success);
+}
+
+.budget-summary .total-value.over {
+  color: var(--cmrg-danger);
+}
+
+.budget-limit-tag {
+  font-size: 0.78rem;
+  color: var(--cmrg-muted);
+  background: #f1f5f9;
+  border-radius: 20px;
+  padding: 3px 10px;
+  margin-left: 8px;
+}
+
+/* ── Word counter ── */
+.word-counter {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--cmrg-muted);
+  margin-top: -8px;
+}
+
+.word-counter.over {
+  color: var(--cmrg-danger);
+  font-weight: 600;
+}
+
+/* ── Upload zone ── */
+.upload-zone .ant-upload-drag {
+  border: 2px dashed #c7d6f7 !important;
+  border-radius: var(--radius) !important;
+  background: #f8fbff !important;
+  transition: border-color .2s, background .2s;
+}
+
+.upload-zone .ant-upload-drag:hover {
+  border-color: var(--cmrg-primary) !important;
+  background: #eff6ff !important;
+}
+
+.upload-icon {
+  font-size: 2.2rem;
+  color: var(--cmrg-primary);
+  margin-bottom: 8px;
+}
+
+/* ── Navigation buttons ── */
+.cmrg-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px 28px;
+  border-top: 1px solid var(--cmrg-border);
+  background: #fafbff;
+}
+
+/* ── Review card ── */
+.review-section {
+  background: #f8fafc;
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--cmrg-border);
+  margin-bottom: 16px;
+}
+
+.review-section .review-label {
+  color: var(--cmrg-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.review-section .review-value {
+  font-weight: 500;
+  color: var(--cmrg-text);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+
+  .cmrg-form-body,
+  .cmrg-steps-header,
+  .cmrg-nav {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* ── Landing Page Animations ── */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-animated-gradient {
+  background: linear-gradient(-45deg, #0f172a, #1e3a8a, #0c4a6e, #172554);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+/* ── Premium Utilities ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-premium);
+}
+
+.premium-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-premium);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--cmrg-primary), var(--cmrg-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-premium-gradient {
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+}
+
+/* ── Global Font Size Overrides for Dashboard (Ant Design) ── */
+.ant-table,
+.ant-table-cell,
+.ant-menu,
+.ant-steps-item-title,
+.ant-steps-item-description,
+.ant-card,
+.ant-typography,
+.ant-btn {
+  font-size: 17px !important;
+}
+
+.ant-table-thead>tr>th {
+  font-size: 18px !important;
+}
+
+.ant-tag {
+  font-size: 15px !important;
+}
+
+.ant-statistic-title {
+  font-size: 17px !important;
+}
+
+.ant-statistic-content-value {
+  font-size: 26px !important;
+}
